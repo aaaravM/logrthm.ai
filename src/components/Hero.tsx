@@ -19,18 +19,18 @@ export const Hero = () => {
             className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-secondary/50 px-3 py-1 font-mono text-xs uppercase tracking-widest text-muted-foreground"
           >
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-lime" />
-            New studio · Building in Europe
+            New studio
           </motion.div>
 
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.1 }}
-            className="font-serif text-[clamp(3rem,8vw,7.5rem)] leading-[0.95] tracking-tight"
+            className="font-serif text-[clamp(3rem,8vw,7.5rem)] leading-[0.95] tracking-tight pr-2"
           >
             Intelligence,
             <br />
-            <span className="italic text-gradient">engineered</span>
+            <span className="italic text-gradient pr-[0.15em] inline-block">engineered</span>
             <br />
             into apps.
           </motion.h1>
