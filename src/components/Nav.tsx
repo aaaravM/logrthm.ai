@@ -4,7 +4,7 @@ export const Nav = () => {
       <nav className="container flex h-16 items-center justify-between">
         <a href="#" className="flex items-center gap-2">
           <span className="font-serif text-2xl tracking-tight">
-            appl<span className="text-lime">€</span>.ai
+            logr<span className="text-lime">thm</span>.ai
           </span>
         </a>
         <div className="hidden items-center gap-8 md:flex">
