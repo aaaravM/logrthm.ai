@@ -2,7 +2,7 @@ import { useState } from "react";
 import { z } from "zod";
 import { toast } from "sonner";
 
-const CONTACT_EMAIL = "hello@apple.ai";
+const CONTACT_EMAIL = "applepharmacon@gmail.com";
 
 const contactSchema = z.object({
   name: z
