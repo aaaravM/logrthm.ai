@@ -12,7 +12,7 @@ export const Footer = () => {
     {
       h: "Contact",
       l: [
-        { label: "hello@apple.ai", href: "mailto:hello@apple.ai" },
+        { label: "applepharmacon@gmail.com", href: "mailto:applepharmacon@gmail.com" },
       ],
     },
   ];
