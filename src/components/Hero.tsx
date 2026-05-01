@@ -19,7 +19,7 @@ export const Hero = () => {
             className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-secondary/50 px-3 py-1 font-mono text-xs uppercase tracking-widest text-muted-foreground"
           >
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-lime" />
-            Series B · Building in Europe
+            New studio · Building in Europe
           </motion.div>
 
           <motion.h1
@@ -42,7 +42,7 @@ export const Hero = () => {
             className="mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground"
           >
             We are <span className="text-foreground">appl€.ai</span> — a studio of
-            engineers, designers and researchers shipping AI products that pay for
+            engineers, designers and researchers building AI products that pay for
             themselves. Custom apps, agentic systems and bespoke ML solutions.
           </motion.p>
 
@@ -74,9 +74,9 @@ export const Hero = () => {
             className="mt-16 grid max-w-md grid-cols-3 gap-8 border-t border-border pt-8"
           >
             {[
-              { v: "120+", l: "Apps shipped" },
-              { v: "€48M", l: "Client ROI" },
-              { v: "11", l: "Countries" },
+              { v: "Apps", l: "Native & web" },
+              { v: "Agents", l: "Autonomous" },
+              { v: "RAG", l: "Private data" },
             ].map((s) => (
               <div key={s.l}>
                 <div className="font-serif text-3xl text-lime">{s.v}</div>
@@ -110,9 +110,9 @@ export const Hero = () => {
             className="absolute -left-6 top-10 rounded-lg border border-border bg-card/90 p-4 backdrop-blur-md"
           >
             <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-              Inference
+              Focus
             </div>
-            <div className="mt-1 font-serif text-2xl text-lime">38ms</div>
+            <div className="mt-1 font-serif text-2xl text-lime">Apps</div>
           </motion.div>
           <motion.div
             animate={{ y: [0, 10, 0] }}
@@ -120,9 +120,9 @@ export const Hero = () => {
             className="absolute -right-4 bottom-16 rounded-lg border border-border bg-card/90 p-4 backdrop-blur-md"
           >
             <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-              Accuracy
+              Stack
             </div>
-            <div className="mt-1 font-serif text-2xl text-emerald">99.2%</div>
+            <div className="mt-1 font-serif text-2xl text-emerald">AI-native</div>
           </motion.div>
         </motion.div>
       </div>
