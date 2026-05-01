@@ -30,7 +30,7 @@ export const Hero = () => {
           >
             Intelligence,
             <br />
-            <span className="italic text-gradient pr-[0.15em] inline-block">engineered</span>
+            <span className="italic text-gradient pr-[0.15em] pb-[0.15em] inline-block leading-[1.1]">engineered</span>
             <br />
             into apps.
           </motion.h1>
