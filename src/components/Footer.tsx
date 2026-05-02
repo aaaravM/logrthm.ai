@@ -23,7 +23,7 @@ export const Footer = () => {
         <div className="grid grid-cols-2 gap-12 md:grid-cols-4">
           <div className="col-span-2">
             <div className="font-serif text-4xl tracking-tight">
-              logr<span className="text-lime">thm</span>.ai
+              <span className="text-lime">log</span>rthm.ai
             </div>
             <p className="mt-4 max-w-xs text-sm text-muted-foreground">
               An AI studio building apps & solutions for ambitious teams.
@@ -47,7 +47,7 @@ export const Footer = () => {
           ))}
         </div>
         <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-border pt-8 font-mono text-[10px] uppercase tracking-widest text-muted-foreground md:flex-row md:items-center">
-          <div>© {new Date().getFullYear()} logr<span className="text-lime">thm</span>.ai · All rights reserved</div>
+          <div>© {new Date().getFullYear()} <span className="text-lime">log</span>rthm.ai · All rights reserved</div>
           <div>Made with intention</div>
         </div>
       </div>
