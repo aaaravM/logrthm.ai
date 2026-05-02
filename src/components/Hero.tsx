@@ -41,7 +41,7 @@ export const Hero = () => {
             transition={{ duration: 0.8, delay: 0.25 }}
             className="mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground"
           >
-            We are <span className="text-foreground">logr<span className="text-lime">thm</span>.ai</span> — a studio of
+            We are <span className="text-foreground"><span className="text-lime">log</span>rthm.ai</span> — a studio of
             engineers, designers and researchers building AI products that pay for
             themselves. Custom apps, agentic systems and bespoke ML solutions.
           </motion.p>
