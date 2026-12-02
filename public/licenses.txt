@@ -1,0 +1,104 @@
+logrthm.ai: licences for interface code and libraries used on this site
+=======================================================================
+
+Parts of this site's interface are adapted from the libraries below; the
+last two are used as published. Each adapted file also keeps its library's
+notice in a comment.
+
+
+MIT License
+-----------
+
+Copyright (c) Magic UI
+Copyright (c) 2023 Jordan-Gilliam (Cult UI)
+Copyright (c) 2025-present Watermelon Contributors (Watermelon UI)
+Copyright (c) 2025 kokonutUI (Kokonut UI)
+Copyright (c) 2024 Eduardo Calvo (SmoothUI)
+Copyright (c) 2024 Daniel Petho (Fancy Components)
+Copyright (c) 2024 ibelick (Motion Primitives)
+Copyright (c) 2025 Eleven Labs Inc. (ElevenLabs UI)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+MIT License with Commons Clause
+-------------------------------
+
+React Bits. Copyright (c) 2026 David Haz.
+Used here as part of this website. The components themselves are not sold,
+sublicensed or redistributed. Full terms:
+https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md
+
+
+Aceternity UI (free components)
+-------------------------------
+
+Aceternity UI's free components ship without a licence file and need no
+credit; its FAQ allows their use in personal and commercial client projects.
+They are credited in the files that adapt them.
+
+
+@react-three/postprocessing (MIT License)
+-----------------------------------------
+
+MIT License
+
+Copyright (c) 2020 react-spring
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+postprocessing (zlib License)
+-----------------------------
+
+Copyright © 2015 Raoul van Rüschen
+
+This software is provided 'as-is', without any express or implied warranty. In
+no event will the authors be held liable for any damages arising from the use of
+this software.
+
+Permission is granted to anyone to use this software for any purpose, including
+commercial applications, and to alter it and redistribute it freely, subject to
+the following restrictions:
+
+1. The origin of this software must not be misrepresented; you must not claim
+   that you wrote the original software. If you use this software in a product,
+   an acknowledgment in the product documentation would be appreciated but is
+   not required.
+
+2. Altered source versions must be plainly marked as such, and must not be
+   misrepresented as being the original software.
+
+3. This notice may not be removed or altered from any source distribution.

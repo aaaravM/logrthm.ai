@@ -1,0 +1,329 @@
+/* Only scan app/ for class names (keeps docs and scripts out of the CSS). */
+@import "tailwindcss" source(".");
+@import "./styles/fonts.css";
+@import "./styles/tokens.css";
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    color: var(--color-paper);
+    /* Anchors and focused elements land clear of the fixed header. */
+    scroll-padding-top: calc(var(--spacing) * 24);
+    font-family: var(--font-sans);
+    font-size: 100%;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    color-scheme: dark;
+  }
+  html[data-theme="light"] {
+    color-scheme: light;
+  }
+
+  body {
+    min-height: 100svh;
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    font-weight: 400;
+  }
+
+  p,
+  li,
+  dd,
+  blockquote,
+  figcaption {
+    text-wrap: pretty;
+  }
+
+  /* Lime is kept for the CTA, live states and the loop; selection is paper. */
+  ::selection {
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  /* On paper stock (source slip, receipt) the paper ring would vanish: use ink. */
+  .source-slip,
+  .receipt {
+    --focus-ring: 2px solid var(--color-ink);
+  }
+  :focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-offset);
+  }
+
+  /* Lenis owns smooth scrolling where it runs; never double-smooth. */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 1ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 1ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .skip-link {
+    position: fixed;
+    inset-block-start: 12px;
+    inset-inline-start: 12px;
+    z-index: var(--z-skip);
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    transform: translateY(-200%);
+  }
+  .skip-link:focus-visible {
+    transform: none;
+  }
+
+  /* The persistent 3D layer sits behind content and never takes pointer
+     events unless a section opts in (data-scene-interactive on <html>). */
+  .scene-shell {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-canvas);
+    pointer-events: none;
+  }
+  html[data-scene-interactive] .scene-shell {
+    pointer-events: auto;
+  }
+}
+
+/* Dialog-based overlays (menu, palette). Values documented in DESIGN.md. */
+@layer components {
+  .menu-dialog::backdrop {
+    background: var(--color-ink);
+  }
+  .menu-dialog[open] {
+    animation: menu-in var(--dur-3) var(--ease-enter);
+  }
+  @keyframes menu-in {
+    from {
+      clip-path: inset(0 0 100% 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+
+  .palette-dialog {
+    margin-inline: auto;
+    margin-top: 12svh;
+    width: min(640px, calc(100% - 24px));
+  }
+  .palette-dialog::backdrop {
+    background: rgb(17 17 15 / 0.7);
+  }
+  .palette-dialog[open] {
+    animation: palette-in var(--dur-2) var(--ease-enter);
+  }
+  @keyframes palette-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  .palette-list {
+    max-height: 60svh;
+  }
+  .palette-group [cmdk-group-heading] {
+    padding: 12px 12px 4px;
+    font-family: var(--font-mono);
+    font-stretch: 87.5%;
+    font-size: var(--text-label);
+    color: var(--color-dim);
+  }
+  .palette-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 0 12px;
+    /* Nested radius: the dialog's 12px minus the list's 8px padding. */
+    border-radius: calc(var(--radius-md) - 8px);
+    cursor: pointer;
+  }
+  /* The option Enter opens: a paper ring, not just a 1.1:1 tint. */
+  .palette-item[data-selected="true"] {
+    background: var(--color-ink-3);
+    outline: 2px solid var(--color-paper);
+    outline-offset: -2px;
+  }
+}
+
+/* Short screens (1366 × 768 laptops): a smaller hero loop keeps the CTA in view. */
+@media (max-height: 820px) {
+  :root {
+    --container-loop-hero: min(28svh, 400px);
+  }
+}
+
+/* The 3D loop sits on the page's anchor; hide the SVG under it once the scene draws. */
+@layer components {
+  html[data-scene-ready] [data-loop-anchor] .loop-mark,
+  html[data-scene-ready] [data-loop-anchor] .loop-fallback {
+    opacity: 0;
+    transition: opacity var(--dur-3) var(--ease-enter);
+  }
+}
+
+/* A new state (sent, error) fades in, so the change reads as a change. */
+@layer components {
+  .state-in {
+    animation: state-in var(--dur-2) var(--ease-enter) both;
+  }
+  @keyframes state-in {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+/* Page changes (View Transitions API): the old page leaves fast, the new one
+   rises in; the header stays put. Off for reduced motion. */
+@layer components {
+  /* Without this, the half-faded snapshots show the browser's white backdrop. */
+  ::view-transition {
+    background-color: var(--color-ink);
+  }
+  ::view-transition-old(root) {
+    animation: vt-out var(--dur-2) var(--ease-exit) both;
+  }
+  ::view-transition-new(root) {
+    animation: vt-in var(--dur-3) var(--ease-enter) both;
+  }
+  @keyframes vt-out {
+    to {
+      opacity: 0;
+    }
+  }
+  /* Opacity only: body text never slides. */
+  @keyframes vt-in {
+    from {
+      opacity: 0;
+    }
+  }
+  .site-header {
+    view-transition-name: site-header;
+  }
+  ::view-transition-old(site-header),
+  ::view-transition-new(site-header) {
+    animation: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none;
+    }
+  }
+}
+
+/* The single clip-path reveal style (one style, one easing). */
+@layer components {
+  .reveal-inner {
+    display: block;
+  }
+  [data-reveal="armed"] .reveal-inner {
+    clip-path: inset(0 -0.1em 100% -0.1em);
+    transform: translateY(0.4em);
+  }
+  [data-reveal="play"] .reveal-inner {
+    clip-path: inset(-0.15em -0.1em -0.3em -0.1em);
+    transform: none;
+    transition:
+      clip-path var(--dur-4) var(--ease-enter),
+      transform var(--dur-4) var(--ease-enter);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-reveal] .reveal-inner {
+      clip-path: none;
+      transform: none;
+    }
+  }
+}
+
+/* Detent knob: notch marks around the dial, a painted pointer. */
+@layer components {
+  .knob-notch {
+    position: absolute;
+    left: calc(50% - 2px);
+    top: calc(50% - 2px);
+    width: 4px;
+    height: 4px;
+    border-radius: var(--radius-pill);
+    background: var(--color-ui-line);
+    transition: background-color var(--dur-2) var(--ease-enter);
+  }
+  .knob-notch.is-on {
+    background: var(--color-paper);
+  }
+  .knob-pointer {
+    position: absolute;
+    left: calc(50% - 2px);
+    top: 12px;
+    width: 4px;
+    height: 28px;
+    border-radius: var(--radius-pill);
+    background: var(--color-lime);
+    transform-origin: 50% 36px;
+  }
+}
+
+/* Light/dark (lib/theme.ts). The switch: the sun and moon trade places with a
+   quarter turn. The page change itself is a View Transition driven from JS
+   (a circle grows out of the switch while the old page sinks back), so the
+   default cross-fade is turned off here. */
+@layer components {
+  .theme-toggle-sun,
+  .theme-toggle-moon {
+    transition:
+      transform var(--dur-3) var(--ease-enter),
+      opacity var(--dur-2) var(--ease-enter);
+  }
+  html:not([data-theme="light"]) .theme-toggle-sun,
+  html[data-theme="light"] .theme-toggle-moon {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.5);
+  }
+  html[data-theme="light"] .theme-dark-only,
+  html:not([data-theme="light"]) .theme-light-only {
+    display: none;
+  }
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  z-index: 0;
+  transform-origin: 50% 50%;
+}
+::view-transition-new(root) {
+  z-index: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle-sun,
+  .theme-toggle-moon {
+    transition: none;
+  }
+}

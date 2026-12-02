@@ -1,0 +1,13 @@
+import { chromium } from "@playwright/test";
+const out = process.argv[2];
+const browser = await chromium.launch({ channel: "msedge" });
+const page = await browser.newPage({ viewport: { width: 900, height: 400 } });
+await page.addInitScript(() => sessionStorage.setItem("logrthm:intro", "1"));
+await page.goto("http://localhost:5173/lab/knob", { waitUntil: "networkidle" });
+await page.locator('[role="slider"]').focus();
+for (let i = 0; i < 3; i++) await page.keyboard.press("ArrowRight");
+await page.waitForTimeout(600);
+const text = await page.locator('[role="slider"]').getAttribute("aria-valuetext");
+await page.screenshot({ path: `${out}/knob.png`, clip: { x: 0, y: 80, width: 900, height: 300 } });
+console.log("aria-valuetext:", text);
+await browser.close();

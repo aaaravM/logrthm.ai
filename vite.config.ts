@@ -1,22 +1,25 @@
+import path from "node:path";
+import { reactRouter } from "@react-router/dev/vite";
+import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react-swc";
-import path from "path";
-import { componentTagger } from "lovable-tagger";
 
-// https://vitejs.dev/config/
-export default defineConfig(({ mode }) => ({
-  server: {
-    host: "::",
-    port: 8080,
-    hmr: {
-      overlay: false,
-    },
+export default defineConfig({
+  plugins: [tailwindcss(), reactRouter()],
+  // Pre-bundle deps the dev server would otherwise discover mid-load (avoids
+  // "504 Outdated Optimize Dep" on the first visit after a dependency change).
+  optimizeDeps: {
+    include: [
+      "motion/react",
+      "lenis",
+      "three",
+      "@react-three/fiber",
+      "lucide-react",
+      "zod",
+      "clsx",
+      "tailwind-merge",
+    ],
   },
-  plugins: [react(), mode === "development" && componentTagger()].filter(Boolean),
   resolve: {
-    alias: {
-      "@": path.resolve(__dirname, "./src"),
-    },
-    dedupe: ["react", "react-dom", "react/jsx-runtime", "react/jsx-dev-runtime", "@tanstack/react-query", "@tanstack/query-core"],
+    alias: { "@": path.resolve(import.meta.dirname, "app") },
   },
-}));
+});

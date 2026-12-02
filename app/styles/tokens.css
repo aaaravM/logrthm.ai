@@ -1,0 +1,258 @@
+/*
+ * Design tokens. The ONLY values components may use (see DESIGN.md).
+ * Tailwind's defaults are reset with `--*: initial` so nothing else exists.
+ * Colours are sampled from brand/logo.png; contrasts are in DESIGN.md §1.
+ */
+
+@theme {
+  /* ── colour ─────────────────────────────────────────────── */
+  --color-*: initial;
+  --color-ink: #11110f;
+  --color-ink-2: #1a1a17;
+  --color-ink-3: #22221f;
+  --color-paper: #f3f3f2;
+  --color-dim: #93928a;
+  --color-rule: #2a2a26;
+  --color-ui-line: #6b6a63;
+  --color-lime: #a4c162;
+  --color-lime-2: #cfe689;
+  /* Text on a lime fill: ink in both themes (9.35:1). */
+  --color-on-lime: #11110f;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* ── type ───────────────────────────────────────────────── */
+  --font-*: initial;
+  --font-display: "Newsreader", "Newsreader Fallback", "Times New Roman", serif;
+  --font-sans: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Martian Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  --text-*: initial;
+  --text-label: 12px;
+  --text-label--line-height: 1.4;
+  --text-label--letter-spacing: 0.01em;
+  --text-sm: 14px;
+  --text-sm--line-height: 1.5;
+  --text-base: 17px;
+  --text-base--line-height: 1.55;
+  --text-lg: 20px;
+  --text-lg--line-height: 1.5;
+  --text-lg--letter-spacing: -0.005em;
+  --text-xl: 26px;
+  --text-xl--line-height: 1.25;
+  --text-xl--letter-spacing: -0.005em;
+  --text-2xl: clamp(32px, 3.2vw, 44px);
+  --text-2xl--line-height: 1.12;
+  --text-2xl--letter-spacing: -0.01em;
+  /* Newsreader is about a quarter wider than the face these sizes were first
+     set for, so the two display steps sit about 0.82 of where they were at the
+     top. The 3xl floor stays 40px: on phones an H2 must stand clear of the
+     32px 2xl titles under it (40:32, as before). */
+  --text-3xl: clamp(40px, 4.1vw, 60px);
+  --text-3xl--line-height: 1.04;
+  --text-3xl--letter-spacing: -0.012em;
+  --text-display: clamp(40px, 5.3vw, 92px);
+  /* 1.05: Newsreader's descenders otherwise touch the next line's ascenders. */
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.015em;
+
+  --font-weight-*: initial;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+
+  /* ── space & layout ─────────────────────────────────────── */
+  --spacing: 4px;
+  --breakpoint-*: initial;
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1440px;
+  --breakpoint-2xl: 1920px;
+  --container-*: initial;
+  --container-content: 1440px;
+  --container-measure: 66ch;
+  --container-lead: 56ch;
+  --container-loop: 448px;
+  /* The hero loop on phones and tablets: small enough that the headline and
+     the CTA stay in the first screen (844px tall phone). */
+  --container-loop-sm: 192px;
+  --container-loop-md: 256px;
+  /* The hero loop on desktop, centred above the headline: it shrinks with the
+     window's height so the headline and the CTA stay in the first screen. */
+  --container-loop-hero: min(36svh, 400px);
+  /* (app.css shrinks it on short screens, e.g. 1366 × 768 laptops.) */
+  --aspect-*: initial;
+  --aspect-square: 1 / 1;
+  --aspect-plate: 16 / 10;
+  --aspect-video: 16 / 9;
+
+  /* ── radius ─────────────────────────────────────────────── */
+  --radius-*: initial;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* ── elevation ──────────────────────────────────────────── */
+  --shadow-*: initial;
+  --shadow-float: 0 24px 64px -24px rgb(0 0 0 / 0.65);
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --blur-*: initial;
+
+  /* ── motion ─────────────────────────────────────────────── */
+  --ease-*: initial;
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-exit: cubic-bezier(0.55, 0, 1, 0.45);
+  --animate-*: initial;
+}
+
+:root {
+  /* Durations (used through the dur-* utilities below and in Motion). */
+  --dur-1: 120ms;
+  --dur-2: 220ms;
+  --dur-3: 420ms;
+  --dur-4: 900ms;
+
+  /* Layout. */
+  --page-margin: clamp(20px, 4vw, 64px);
+  --gutter: clamp(16px, 2vw, 28px);
+  --section-pad: clamp(96px, 14svh, 168px);
+  --header-h: 64px;
+
+  /* Z order. */
+  --z-canvas: 0;
+  --z-content: 10;
+  --z-header: 40;
+  --z-overlay: 60;
+  --z-palette: 70;
+  --z-toast: 80;
+  --z-loader: 90;
+  --z-skip: 95;
+
+  /* Focus ring (keyboard only). */
+  --focus-ring: 2px solid var(--color-paper);
+  --focus-offset: 3px;
+}
+
+/*
+ * Light theme: the page is cream instead of dark grey, and the
+ * paper text dark grey. The tokens keep their roles (ink = the page and its
+ * surfaces, paper = text and lines on it), so every component flips with them.
+ * Contrast on the cream page: text 13.76:1, dim 5.28:1, ui-line 3.31:1.
+ */
+:root[data-theme="light"] {
+  --color-ink: #f2eee3;
+  --color-ink-2: #e9e4d6;
+  --color-ink-3: #dfd9ca;
+  --color-paper: #22221f;
+  --color-dim: #63625b;
+  --color-rule: #d6d0c1;
+  --color-ui-line: #85827a;
+  --shadow-float: 0 24px 64px -28px rgb(34 34 31 / 0.35);
+}
+
+/*
+ * The green after the wave on the home page (about 15% lime
+ * mixed into ink), and its green-side dim / rule / ui-line / ink-2 / ink-3 so
+ * text and borders keep their contrast on it. Plain
+ * properties, not @theme: no utilities are generated from them.
+ *   dark:  green #272b1b · paper 13.1:1 · lime-2 10.8:1 · dim 5.9:1 · ui-line 3.5:1
+ *   light: green #e1e4c7 · paper 12.9:1 · dim 5.6:1 · ui-line 3.3:1
+ */
+:root {
+  --home-green: #272b1b;
+  --home-green-2: #2f3522;
+  --home-green-3: #383f28;
+  --home-green-dim: #a4a796;
+  --home-green-rule: #3b4129;
+  --home-green-line: #7c8169;
+}
+:root[data-theme="light"] {
+  --home-green: #e1e4c7;
+  --home-green-2: #d7dbbb;
+  --home-green-3: #ccd1ac;
+  --home-green-dim: #56574b;
+  --home-green-rule: #c6cba5;
+  --home-green-line: #7a7d68;
+}
+
+@utility dur-1 {
+  transition-duration: var(--dur-1);
+}
+@utility dur-2 {
+  transition-duration: var(--dur-2);
+}
+@utility dur-3 {
+  transition-duration: var(--dur-3);
+}
+@utility dur-4 {
+  transition-duration: var(--dur-4);
+}
+
+/* 12-column page grid with the shared margin, gutter and max width. */
+@utility page-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  width: 100%;
+  max-width: calc(var(--container-content) + 2 * var(--page-margin));
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+  @media (width >= 768px) {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+  @media (width >= 1024px) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+
+@utility page-width {
+  width: 100%;
+  max-width: calc(var(--container-content) + 2 * var(--page-margin));
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+}
+
+@utility section-pad {
+  padding-block: var(--section-pad);
+}
+
+/* Inner radius = outer radius − padding (DESIGN.md §4). */
+@utility r-inner {
+  border-radius: max(0px, calc(var(--r-outer, 0px) - var(--pad, 0px)));
+}
+
+/* Data face: Martian Mono at 87.5% width, tabular, slashed zero, lowercase by convention. */
+@utility mono {
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-variant-numeric: tabular-nums slashed-zero;
+  font-feature-settings: "zero" 1;
+}
+
+/* Display face helper: optical side-bearing fix for big serif lines (DESIGN.md §3). */
+@utility display-optical {
+  /* Newsreader's side bearings: -0.02em puts the ink of C, T, W and A within
+     about 2px of the margin at every display size (measured 2026-11-30). */
+  margin-inline-start: -0.02em;
+}
+
+/* Optical metrics (DESIGN.md §3). Named so components never carry bare values. */
+@utility underline-optical {
+  text-underline-offset: 0.22em;
+}
+@utility icon-optical {
+  /* Icons beside text sit on the x-height. */
+  transform: translateY(0.06em);
+}
+@utility icon-cap {
+  /* An icon at the start of a multi-line block lines up with the first line's caps. */
+  margin-block-start: 0.2em;
+}
+
+/* Label/value pairs (IN/OUT, entry strips): label column sized to content. */
+@utility pairs {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+}

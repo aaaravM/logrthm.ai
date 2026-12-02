@@ -1,0 +1,702 @@
+/* Adapted in CSS here: Text Animate, Border Beam, Dia Text Reveal, Interactive Hover Button (Magic UI, MIT); Marker Text and Scroll Index (Kokonut UI, MIT); Pointer Highlight, Draggable Card and Text Hover Effect (Aceternity UI, free tier); Split Flap Text (React Bits, MIT + Commons Clause); Matrix (ElevenLabs UI, MIT); Underline Animation and Letter Swap (Fancy Components, MIT). */
+/*
+ * The home page after the wave: version B's sections (How it works, the brand
+ * line, Who builds it, the lines, Let's build), version C's glass card round
+ * the form, the floating glass header (version A) and the section rail.
+ * Colours are mixed from the tokens; no new hex values. Inside .va-green the
+ * ink / dim / rule tokens are already the green-side ones (opening.css).
+ */
+
+/* Sections' cursor layers (the cursors' look is in opening.css: .hc-*). */
+.b-cursors {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 30;
+  overflow: hidden;
+}
+.b-cursor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 2px;
+  opacity: 0;
+  transition: opacity var(--dur-2) var(--ease-enter);
+  will-change: transform;
+}
+.b-cursor[data-shown="true"] {
+  opacity: 1;
+}
+/* Near the right edge the chip hangs to the left of the arrow; the arrow's
+   tip stays on the point the cursor is at (as the opening's cursors do). */
+.b-cursor[data-flip="true"] .hc-chip {
+  position: absolute;
+  right: 100%;
+  top: 0;
+  margin-right: -8px;
+}
+
+/* ── headings: letters rise once (Text Animate, Magic UI, MIT) ─────── */
+.b-letters .b-ch {
+  display: inline-block;
+  transform: translateY(0.6em) rotate(6deg);
+  opacity: 0;
+  transition:
+    transform 700ms var(--ease-enter),
+    opacity 400ms var(--ease-enter);
+  transition-delay: calc(var(--i) * 28ms);
+}
+.b-letters[data-on="true"] .b-ch {
+  transform: none;
+  opacity: 1;
+}
+
+/* Marker underline (Marker Text, Kokonut UI, MIT) and the dashed frame
+   (Pointer Highlight, Aceternity UI). */
+.b-mark {
+  position: relative;
+  white-space: nowrap;
+}
+.b-mark svg {
+  position: absolute;
+  left: -4%;
+  width: 108%;
+  overflow: visible;
+  pointer-events: none;
+}
+.b-mark path {
+  transition: stroke-dashoffset 900ms var(--ease-enter);
+}
+.b-frame {
+  position: relative;
+}
+.b-frame > i {
+  position: absolute;
+  inset: -6px -10px;
+  border: 1.5px dashed var(--color-paper);
+  border-radius: var(--radius-sm);
+  clip-path: inset(0 100% 100% 0);
+  transition: clip-path 900ms var(--ease-enter);
+}
+.b-frame[data-on="true"] > i {
+  clip-path: inset(-4px);
+}
+
+/* Steps: the plate, pills and demos. */
+.b-plate {
+  border-radius: var(--radius-lg);
+  background: var(--color-ink-2);
+  box-shadow: inset 0 0 0 1px var(--color-rule);
+}
+.b-step {
+  transition: opacity var(--dur-3) var(--ease-enter);
+}
+/* Inactive steps fade back, but their small text stays at 3:1 or more in both themes. */
+.b-step[data-active="false"] {
+  opacity: 0.74;
+}
+@media (width < 1024px) {
+  .b-step[data-active="false"] {
+    opacity: 1;
+  }
+}
+
+/* Border Beam (Magic UI, MIT): one lap of light round a box. */
+.b-beam {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  padding: 1.5px;
+  background: conic-gradient(from var(--b-beam-a, 0deg), transparent 0 78%, var(--color-lime-2) 88%, var(--color-paper) 92%, transparent 96%);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+@property --b-beam-a {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.b-beam[data-run="once"] {
+  animation: b-beam-lap 1.6s var(--ease-enter) both;
+}
+.b-beam[data-run="loop"] {
+  animation: b-beam-lap 3.2s linear infinite;
+}
+@keyframes b-beam-lap {
+  from {
+    --b-beam-a: 0deg;
+    opacity: 1;
+  }
+  95% {
+    opacity: 1;
+  }
+  to {
+    --b-beam-a: 360deg;
+    opacity: 0.9;
+  }
+}
+
+/* Split flap (React Bits, MIT + Commons Clause). */
+.b-flap {
+  display: inline-flex;
+  gap: 2px;
+}
+.b-flap > span[aria-hidden] {
+  display: inline-grid;
+  place-items: center;
+  min-width: 0.78em;
+  padding: 0.06em 0.08em;
+  border-radius: 4px;
+  background: var(--color-ink-3);
+  box-shadow: inset 0 -1px 0 color-mix(in oklab, var(--color-ink) 50%, transparent);
+  position: relative;
+  overflow: hidden;
+}
+.b-flap > span[aria-hidden]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  border-top: 1px solid color-mix(in oklab, var(--color-ink) 70%, transparent);
+}
+.b-flap > span[aria-hidden][data-flip="true"] {
+  animation: b-flap 90ms linear;
+}
+@keyframes b-flap {
+  50% {
+    transform: scaleY(0.2);
+  }
+}
+
+/* Draggable role cards: tilt with a glare (Draggable Card, Aceternity UI). */
+.b-card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  background: var(--color-ink-2);
+  box-shadow: inset 0 0 0 1px var(--color-rule);
+  transform-style: preserve-3d;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.b-card-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 50%), color-mix(in oklab, var(--color-paper) 14%, transparent), transparent 55%);
+  opacity: var(--go, 0);
+  transition: opacity var(--dur-2);
+}
+
+/* The Let's build headline (Text Hover Effect, Aceternity UI): outline draw,
+   paper fill, a lime stroke that follows the pointer inside the letters. */
+.b-hover-text text {
+  font-family: var(--font-display);
+  font-size: 160px;
+  letter-spacing: -4px;
+}
+.b-hover-text .b-ol {
+  fill: var(--color-paper);
+}
+/* `type` sets the line left to right; the clip keeps pace with its I-beam. */
+.b-ol-clip {
+  transform-box: fill-box;
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 1.6s cubic-bezier(0.35, 0, 0.35, 1);
+}
+.b-hover-text[data-on="true"] .b-ol-clip {
+  transform: scaleX(1);
+}
+
+/* Dia Text Reveal (Magic UI, MIT): one rainbow sweep across the answer. */
+.b-dia {
+  background-image: linear-gradient(90deg, currentColor 0 40%, hsl(80 80% 72%) 45%, hsl(190 85% 70%) 50%, hsl(280 75% 75%) 55%, hsl(20 90% 70%) 60%, currentColor 65% 100%);
+  background-size: 300% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: b-dia 1.6s var(--ease-enter) both;
+}
+@keyframes b-dia {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+/* The climax (2026-12-01): a finished painting lifts off its plate into the
+   world's 3D glass ring, in the same place (home/world/Ring.tsx). The plate
+   turns see-through and the painted stroke fades; its frame, the label, the
+   traces and the glass bar stay. data-ring is set by world/ring-state.ts. */
+.b-paint-plate {
+  transition: background-color var(--dur-4) var(--ease-enter);
+}
+.b-paint-plate .b-paint-main {
+  transition: opacity var(--dur-4) var(--ease-enter);
+}
+.b-paint-plate[data-ring="on"] {
+  background-color: transparent;
+}
+.b-paint-plate[data-ring="on"] .b-paint-main {
+  opacity: 0;
+}
+
+/* Type that reacts to speed (2026-12-01, home/lib/speed.ts): the big
+   headings lean and stretch with the scroll's speed, only while it moves. */
+.hw-speed[data-moving] {
+  transform: skewX(calc(var(--hw-skew, 0) * 1deg)) scaleY(var(--hw-stretch, 1));
+  transform-origin: 0 70%;
+  will-change: transform;
+}
+
+/* The glass bar (the idea input): frosted over the painting. */
+.b-glass-bar {
+  background: color-mix(in oklab, var(--color-ink) 45%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.6);
+  backdrop-filter: blur(14px) saturate(1.6);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--color-paper) 22%, transparent),
+    inset 0 0 0 1px color-mix(in oklab, var(--color-paper) 14%, transparent),
+    var(--shadow-float);
+}
+/* The input inside draws no ring of its own; the bar shows where focus is. */
+.b-glass-bar:has(input:focus-visible) {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+/* Matrix (ElevenLabs UI, MIT): the 384 numbers as a 16 × 24 dot plate. */
+.b-matrix {
+  display: grid;
+  grid-template-columns: repeat(24, 1fr);
+  gap: 3px;
+}
+.b-matrix > i {
+  aspect-ratio: 1;
+  border-radius: 999px;
+  background: var(--c, var(--color-paper));
+  opacity: var(--o, 0.1);
+  transform: scale(var(--k, 0.5));
+  transition:
+    opacity 380ms var(--ease-enter),
+    transform 380ms var(--ease-enter),
+    background-color 380ms var(--ease-enter);
+  transition-delay: var(--d, 0ms);
+}
+
+/* Interactive Hover Button (Magic UI, MIT): a paper dot swells to fill. */
+.b-hover-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.b-hover-btn::before {
+  content: "";
+  position: absolute;
+  left: 22px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-radius: 999px;
+  background: var(--color-paper);
+  transition: transform 420ms var(--ease-enter);
+  z-index: -1;
+}
+.b-hover-btn {
+  padding-inline-start: 44px !important;
+  transition: color var(--dur-3) var(--ease-enter), border-color var(--dur-2) !important;
+}
+.b-hover-btn:hover,
+.b-hover-btn:focus-visible {
+  color: var(--color-ink);
+}
+.b-hover-btn:hover::before,
+.b-hover-btn:focus-visible::before {
+  transform: scale(60);
+}
+
+/* Underline Animation (Fancy Components, MIT): wipes in from one side, out the other. */
+.b-uline {
+  position: relative;
+  text-decoration: none !important;
+}
+.b-uline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background: currentColor;
+  transform-origin: right;
+  transition: transform 420ms var(--ease-enter);
+}
+.b-uline:hover::after,
+.b-uline:focus-visible::after {
+  transform: scaleX(0);
+}
+.b-uline::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  background: var(--color-lime);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 420ms var(--ease-enter) 80ms;
+}
+.b-uline:hover::before,
+.b-uline:focus-visible::before {
+  transform: scaleX(1);
+}
+
+/* Section rail (Scroll Index, Kokonut UI, MIT). */
+.b-rail {
+  position: fixed;
+  right: 20px;
+  top: 50%;
+  translate: 0 -50%;
+  z-index: 35;
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  transition: opacity var(--dur-3) var(--ease-enter);
+}
+@media (width >= 1024px) {
+  .b-rail {
+    display: flex;
+  }
+}
+.b-rail[data-on="false"] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--dur-3) var(--ease-enter),
+    visibility 0s linear var(--dur-3);
+}
+.b-rail a {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  min-height: 28px;
+  color: var(--color-dim);
+}
+.b-rail a > span:first-child {
+  opacity: 0;
+  translate: 6px 0;
+  transition:
+    opacity var(--dur-2),
+    translate var(--dur-2) var(--ease-enter);
+}
+.b-rail:hover a > span:first-child,
+.b-rail a:focus-visible > span:first-child {
+  opacity: 1;
+  translate: 0 0;
+}
+.b-rail i {
+  width: 14px;
+  height: 1px;
+  background: currentColor;
+  transition: width var(--dur-2) var(--ease-enter);
+}
+.b-rail a[aria-current="true"] {
+  color: var(--color-paper);
+}
+.b-rail a[aria-current="true"] i {
+  width: 22px;
+}
+.b-rail a[aria-current="true"]::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--color-lime);
+  margin-inline-start: -4px;
+}
+
+/* Pause motion: every CSS loop on this page stops. */
+html[data-home-paused] .home-root *,
+html[data-home-paused] .home-root *::before,
+html[data-home-paused] .home-root *::after {
+  animation-play-state: paused !important;
+}
+
+/* Reduced motion: things arrive finished. */
+@media (prefers-reduced-motion: reduce) {
+  .b-letters .b-ch {
+    transform: none;
+    opacity: 1;
+  }
+  .b-ol-clip {
+    transform: none;
+    transition: none;
+  }
+  .b-dia {
+    animation: none;
+    -webkit-text-fill-color: currentColor;
+    background: none;
+  }
+}
+
+.b-spin {
+  animation: b-spin 0.9s linear infinite;
+}
+@keyframes b-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+.b-caret {
+  display: inline-block;
+  width: 2px;
+  height: 0.9em;
+  margin-inline-start: 2px;
+  vertical-align: -0.1em;
+  background: var(--color-lime);
+  animation: b-pulse 0.5s steps(2) infinite;
+}
+@keyframes b-pulse {
+  to {
+    opacity: 0.35;
+  }
+}
+.b-flap-gap {
+  width: 0.3em;
+  background: none !important;
+  box-shadow: none !important;
+}
+.b-flap-gap::after {
+  display: none;
+}
+/* Letter Swap (Fancy Components, MIT): each letter rolls up to its twin. */
+.b-swap-row {
+  display: inline-flex;
+}
+.b-swap-l {
+  display: inline-block;
+  overflow: hidden;
+  line-height: 1.3;
+  height: 1.3em;
+}
+.b-swap-l > span {
+  position: relative;
+  display: inline-block;
+  transition: transform 380ms var(--ease-enter);
+  transition-delay: calc(var(--i) * 18ms);
+}
+.b-swap-l > span::after {
+  content: attr(data-ch);
+  position: absolute;
+  left: 0;
+  top: 100%;
+}
+:is(a, button):is(:hover, :focus-visible) .b-swap-l > span {
+  transform: translateY(-100%);
+}
+
+/* Big outlined step numbers. */
+.b-step-num {
+  font-size: var(--text-display);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--color-lime);
+  transition: color var(--dur-3) var(--ease-enter);
+}
+.b-step[data-active="true"] .b-step-num {
+  color: var(--color-lime);
+}
+:root[data-theme="light"] .b-step-num {
+  -webkit-text-stroke-color: var(--color-paper);
+}
+:root[data-theme="light"] .b-step[data-active="true"] .b-step-num {
+  color: var(--color-paper);
+}
+
+@media (width < 768px) {
+  .b-matrix {
+    max-width: 320px;
+  }
+}
+
+/* The page colour, read outside the green (inside it, --color-ink is the green). */
+.home-root {
+  --home-page-ink: var(--color-ink);
+  /* Every other repeat of the brand line (Bridges.tsx): lime-2 on the dark
+     green; on the pale green lime-2 all but vanishes, so a deeper lime. */
+  --home-marquee-alt: var(--color-lime-2);
+}
+:root[data-theme="light"] .home-root {
+  --home-marquee-alt: color-mix(in oklab, var(--color-lime) 70%, var(--color-paper));
+}
+.home-end {
+  height: 120px;
+  background: linear-gradient(to bottom, transparent, var(--home-page-ink));
+}
+
+/* ── Ask for an app: version C's glass card ─────────────────────────── */
+/* The CSS glass that carries the opening's sheet through the page: a clear
+   tint, a bright top rim, a darker lower rim and a blur of whatever is behind.
+   The lime light that followed the pointer is gone, and there is a little
+   more glass. Against version C's card:
+     blur 18px → 22px, saturate 1.6 → 1.75, rim line 16% → 20%,
+     top highlight 30% → 38%, sheen band 10% → 13%,
+     plus a thin inner edge light (the thickness of the glass) and a faint
+     bright corner where the light comes in. Same card, a touch more glass. */
+.home-root {
+  --c-sheen: var(--color-paper);
+  --c-glass-tint: color-mix(in srgb, var(--c-sheen) 6%, transparent);
+  --c-glass-line: color-mix(in srgb, var(--c-sheen) 20%, transparent);
+}
+:root[data-theme="light"] .home-root {
+  --c-sheen: white;
+  --c-glass-tint: color-mix(in srgb, white 36%, transparent);
+  --c-glass-line: color-mix(in srgb, white 76%, transparent);
+}
+.c-glass {
+  position: relative;
+  background:
+    radial-gradient(120% 80% at 0% 0%, color-mix(in srgb, var(--c-sheen) 7%, transparent), transparent 55%),
+    linear-gradient(170deg, color-mix(in srgb, var(--c-sheen) 11%, transparent), var(--c-glass-tint) 40%, color-mix(in srgb, var(--c-sheen) 3%, transparent));
+  border: 1px solid var(--c-glass-line);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--c-sheen) 38%, transparent),
+    inset 0 -1px 0 color-mix(in srgb, var(--color-ink) 30%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--c-sheen) 5%, transparent),
+    inset 0 0 24px color-mix(in srgb, var(--c-sheen) 4%, transparent),
+    var(--shadow-float);
+  -webkit-backdrop-filter: blur(22px) saturate(1.75);
+  backdrop-filter: blur(22px) saturate(1.75);
+}
+/* The ring from Let's build lands behind the card (2026-12-01): for a moment
+   its rim line and top highlight catch the light (ring-state.ts sets
+   data-arrive for 900 ms, and where it lands as --arrive-x / --arrive-y). */
+.c-ask-slab {
+  transition:
+    border-color var(--dur-3) var(--ease-enter),
+    box-shadow var(--dur-3) var(--ease-enter);
+}
+.c-ask-slab[data-arrive] {
+  border-color: color-mix(in srgb, var(--c-sheen) 44%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--c-sheen) 60%, transparent),
+    inset 0 -1px 0 color-mix(in srgb, var(--color-ink) 30%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--c-sheen) 9%, transparent),
+    inset 0 0 24px color-mix(in srgb, var(--c-sheen) 7%, transparent),
+    var(--shadow-float);
+}
+
+/* ...and a soft flash in the glass where it lands, spreading and fading. */
+.c-glass-sheen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(
+    circle at var(--arrive-x, 50%) var(--arrive-y, 30%),
+    color-mix(in srgb, var(--c-sheen) 34%, transparent),
+    color-mix(in srgb, var(--color-lime-2) 12%, transparent) 120px,
+    transparent 340px
+  );
+}
+.c-ask-slab[data-arrive] .c-glass-sheen::before {
+  animation: c-arrive 900ms var(--ease-enter) forwards;
+}
+@keyframes c-arrive {
+  0% {
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .c-ask-slab[data-arrive] .c-glass-sheen::before {
+    animation: none;
+  }
+}
+
+/* A slow light band crossing the glass, so it reads as a surface. */
+.c-glass-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  overflow: hidden;
+}
+.c-glass-sheen::after {
+  content: "";
+  position: absolute;
+  inset: -40% -60%;
+  background: linear-gradient(105deg, transparent 42%, color-mix(in srgb, var(--c-sheen) 13%, transparent) 48%, transparent 54%);
+  animation: c-sheen 9s var(--ease-enter) infinite;
+}
+/* Off screen: paused (AskCard.tsx sets data-offscreen), so the page goes quiet at the footer. */
+.c-glass-sheen[data-offscreen]::after {
+  animation-play-state: paused;
+}
+@keyframes c-sheen {
+  from {
+    transform: translateX(-30%);
+  }
+  to {
+    transform: translateX(30%);
+  }
+}
+/* The form's section already pads itself; on the slab it needs less. */
+.c-ask-slab > section {
+  padding-block: clamp(48px, 8svh, 96px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .c-glass-sheen::after {
+    animation: none;
+  }
+}
+
+/* ── The header after the wave: a floating glass pill (version A) ──── */
+html[data-home] .site-header {
+  transition:
+    transform var(--dur-3) var(--ease-enter),
+    top var(--dur-3) var(--ease-enter),
+    left var(--dur-3) var(--ease-enter),
+    right var(--dur-3) var(--ease-enter),
+    border-radius var(--dur-3) var(--ease-enter),
+    background-color var(--dur-3);
+}
+html[data-home][data-home-zone="green"] .site-header {
+  top: 10px;
+  left: max(12px, calc((100vw - 1440px) / 2));
+  right: max(12px, calc((100vw - 1440px) / 2));
+  border-radius: var(--radius-pill);
+  border: 1px solid color-mix(in srgb, var(--color-paper) 14%, transparent);
+  background: color-mix(in srgb, var(--va-green) 64%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(1.5);
+  backdrop-filter: blur(16px) saturate(1.5);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, white 14%, transparent),
+    var(--shadow-float);
+}
+html[data-home][data-home-zone="green"] .site-header > div {
+  padding-inline: 24px 8px;
+}
+html[data-home][data-home-zone="green"] .site-header.-translate-y-full {
+  transform: translateY(calc(-100% - 16px));
+}

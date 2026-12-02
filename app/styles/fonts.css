@@ -1,0 +1,84 @@
+/*
+ * Self-hosted fonts, latin subset only (all copy is English).
+ * The same files are preloaded from app/root.tsx (links export) so the
+ * preload and the @font-face resolve to one hashed asset each.
+ * Licences: all three are SIL OFL 1.1 (credited in the footer).
+ *
+ * Newsreader is cut by scripts/brand/make-fonts.py: weight 400 only, optical
+ * size 24 to 72 (the browser sets opsz from the font size, so big headings
+ * get the display cut), about 40 KiB instead of 132 KiB upstream.
+ */
+
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/newsreader-latin-400-opsz-normal.woff2") format("woff2-variations");
+}
+
+@font-face {
+  font-family: "Newsreader";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/newsreader-latin-400-opsz-italic.woff2") format("woff2-variations");
+}
+
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2")
+    format("woff2-variations");
+}
+
+@font-face {
+  font-family: "Martian Mono";
+  font-style: normal;
+  font-weight: 100 800;
+  font-stretch: 75% 112.5%;
+  font-display: swap;
+  src: url("../../node_modules/@fontsource-variable/martian-mono/files/martian-mono-latin-wdth-normal.woff2")
+    format("woff2-variations");
+}
+
+/*
+ * Local fallbacks sized to match while the web fonts load, so the swap moves
+ * as little as possible. Numbers from scripts/dev/font-metrics.mjs: rendered
+ * English-weighted average width, and the web font's ascent/descent, against
+ * Times New Roman and Arial. Newsreader's width changes with optical size
+ * (102% of Times at 26px, 111% at 72px and up), so the regular fallback is
+ * matched at the phone hero heading (44px) and the italic at the phone brand
+ * line (32px): slow mobile connections are where the swap is seen.
+ */
+@font-face {
+  font-family: "Newsreader Fallback";
+  font-style: normal;
+  src: local("Times New Roman");
+  size-adjust: 105.68%;
+  ascent-override: 69.55%;
+  descent-override: 25.08%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Newsreader Fallback";
+  font-style: italic;
+  src: local("Times New Roman Italic"), local("TimesNewRomanPS-ItalicMT");
+  size-adjust: 94.33%;
+  ascent-override: 77.92%;
+  descent-override: 28.09%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Geist Fallback";
+  font-style: normal;
+  src: local("Arial");
+  size-adjust: 105.63%;
+  ascent-override: 95.14%;
+  descent-override: 27.93%;
+  line-gap-override: 0%;
+}
