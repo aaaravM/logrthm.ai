@@ -14,4 +14,6 @@ node scripts/serve-static.mjs 4174 &   # after npm run build
 node scripts/dev/behaviour-checks.mjs http://localhost:4174
 ```
 
+The Ask form posts to Netlify Forms (form `ask`). `netlify/functions/submission-created.mjs` emails each verified request to info@logrthm.ai through [Resend](https://resend.com); it needs `RESEND_API_KEY` in Netlify's environment variables and logrthm.ai verified in Resend. Every request also stays in Netlify → Forms.
+
 Docs: [DESIGN.md](DESIGN.md) (the design system: tokens, type, spacing, motion, the component kit) and [brand/README.md](brand/README.md) (logo files and sampled colors).
